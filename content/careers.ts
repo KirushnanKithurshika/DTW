@@ -19,6 +19,9 @@ export const careers = {
   apply: {
     title: "Apply for a Job",
     text: "Fill in your details and submit your application.",
+    /** Shown while the forms can't send. */
+    withoutForm:
+      "Email us your resume. Please include the position, your phone number and the date you can start.",
   },
 };
 

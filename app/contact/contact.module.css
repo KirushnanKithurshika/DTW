@@ -12,6 +12,7 @@
 }
 
 .formCard {
+  align-content: center;
   background: #fff;
   box-shadow: var(--shadow);
 }

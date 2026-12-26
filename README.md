@@ -40,7 +40,7 @@ The contact, booking and job forms send their answers to the company's forms ser
 
 - `NEXT_PUBLIC_API_URL`: the address of the forms service, for example `https://forms.example.com`
 
-On your computer, copy `.env.example` to `.env.local` and fill it in. For the live website, fill it in at the top of `.github/workflows/deploy.yml`. Without it, the forms can only tell visitors to email or call, so the website is not published.
+On your computer, copy `.env.example` to `.env.local` and fill it in. For the live website, fill it in at the top of `.github/workflows/deploy.yml`. While it is empty, the website shows the phone number and email address in place of the forms.
 
 ## Google and visitor statistics
 

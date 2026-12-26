@@ -32,7 +32,7 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - name: Check that the forms have an address
-        run: test -n "$NEXT_PUBLIC_API_URL" || { echo "::error::Fill in NEXT_PUBLIC_API_URL in .github/workflows/deploy.yml"; exit 1; }
+        run: test -n "$NEXT_PUBLIC_API_URL" || echo "::warning::NEXT_PUBLIC_API_URL is empty, so the website shows the phone number and email address in place of the forms."
 
       - uses: actions/checkout@v7
 

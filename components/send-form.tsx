@@ -1,11 +1,8 @@
 "use client";
 
-import { type ReactNode, type SubmitEvent, useState } from "react";
-import { MAX_UPLOAD_MB, SEND_ERROR, TRAP_FIELD } from "@/lib/form";
+import { type ReactNode, type SubmitEvent, useRef, useState } from "react";
+import { API_URL, MAX_UPLOAD_MB, SEND_ERROR, TRAP_FIELD } from "@/lib/form";
 import styles from "./form.module.css";
-
-/** The service that receives the forms. It is set when the site is built. */
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "");
 
 type Props = {
   /** The address on the forms service that receives the form. */
@@ -19,6 +16,19 @@ type Status = { kind: "idle" | "sending" | "sent" | "error"; message?: string };
 
 export function SendForm({ action, button, success, children }: Props) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const isAwake = useRef(false);
+
+  /**
+   * After a quiet time the forms service needs a few seconds to start. Calling
+   * it when a visitor begins to type hides that wait.
+   */
+  function wakeService() {
+    if (isAwake.current) return;
+    isAwake.current = true;
+    fetch(`${API_URL}/actuator/health/liveness`, { mode: "no-cors" }).catch(
+      () => {},
+    );
+  }
 
   async function send(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -56,7 +66,7 @@ export function SendForm({ action, button, success, children }: Props) {
   }
 
   return (
-    <form className={styles.form} onSubmit={send}>
+    <form className={styles.form} onFocus={wakeService} onSubmit={send}>
       {children}
       <div className={styles.trap} aria-hidden>
         <label htmlFor={TRAP_FIELD}>Leave this empty</label>

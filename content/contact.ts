@@ -13,6 +13,11 @@ export const contact = {
     title: "Send Us a Message",
     text: "Fill out the form and our team will get back to you as soon as possible.",
   },
+  /** Shown while the forms can't send. */
+  withoutForm: {
+    title: "Email or Call Us",
+    text: "Tell us what you need, and our team will get back to you as soon as possible.",
+  },
   topics: [
     {
       title: "Our Support",

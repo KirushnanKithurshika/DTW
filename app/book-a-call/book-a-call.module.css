@@ -7,6 +7,11 @@
   box-shadow: var(--shadow);
 }
 
+.direct {
+  display: grid;
+  justify-content: center;
+}
+
 .now {
   margin-top: 24px;
   padding-top: 24px;
