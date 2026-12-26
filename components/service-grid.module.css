@@ -1,0 +1,116 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px 28px 28px;
+  border: 1px solid rgb(16 49 99 / 0.07);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff, #f4f6fb);
+  box-shadow: var(--shadow-small);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.card:hover {
+  box-shadow: 0 26px 50px rgb(16 49 99 / 0.16);
+  transform: translateY(-4px);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  aspect-ratio: 0.866;
+  margin-bottom: 24px;
+  background: linear-gradient(var(--blue-mid), var(--blue) 70%);
+  clip-path: var(--hexagon);
+  color: #fff;
+  font-size: 26px;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Makes the whole card clickable. */
+.card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.card h3 a:focus-visible {
+  outline: 0;
+}
+
+.card h3 a:focus-visible::after {
+  outline: 3px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+.card p {
+  margin-bottom: 24px;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-top: auto;
+  border-radius: 50%;
+  background: var(--black);
+  color: #fff;
+  transition:
+    transform 0.3s,
+    background-color 0.3s;
+}
+
+.card:hover .arrow {
+  background: var(--indigo);
+  transform: translateX(6px);
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .icon {
+    margin-bottom: 18px;
+  }
+
+  .card h3 {
+    font-size: 20px;
+  }
+
+  .card p {
+    margin-bottom: 18px;
+  }
+}

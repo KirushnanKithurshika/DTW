@@ -1,0 +1,28 @@
+.card {
+  width: min(860px, 100% - 40px);
+  margin-block: 8px clamp(72px, 8vw, 110px);
+  padding: 44px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.now {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.now a {
+  white-space: nowrap;
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 28px 22px;
+  }
+}

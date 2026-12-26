@@ -1,0 +1,110 @@
+.form {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 24px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.label span {
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+.form :is(input:not([type="checkbox"]), select, textarea) {
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 15px;
+  border: 1.5px solid #c3cede;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--black);
+  font: inherit;
+}
+
+.form :is(input, select, textarea):focus-visible {
+  border-color: var(--indigo);
+  outline-offset: 0;
+}
+
+.form textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.form ::placeholder {
+  color: #64748b;
+}
+
+.form input[type="file"] {
+  padding: 8px;
+  background: var(--ground);
+  font-size: 15px;
+}
+
+.form input[type="file"]::file-selector-button {
+  margin-right: 14px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+}
+
+.form button {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.form button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.hint {
+  margin-top: 6px;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.status:not(:empty) {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.status[data-kind="sent"] {
+  background: #e3f6ea;
+  color: #14532d;
+}
+
+.status[data-kind="error"] {
+  background: #fdeaea;
+  color: #8f1d1d;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+
+@media (max-width: 640px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

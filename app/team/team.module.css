@@ -1,0 +1,36 @@
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 48px 40px;
+  padding-block: 24px clamp(72px, 8vw, 110px);
+  text-align: center;
+}
+
+.people li {
+  width: 270px;
+}
+
+.photo {
+  position: relative;
+  width: 220px;
+  aspect-ratio: 0.866;
+  margin: 0 auto 20px;
+  background: var(--ground-blue);
+  clip-path: var(--hexagon);
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.people h2 {
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.role {
+  margin-block: 4px 10px;
+  color: var(--blue);
+  font-weight: 600;
+}
