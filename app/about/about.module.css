@@ -1,0 +1,130 @@
+.who {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+  padding-block: 56px clamp(64px, 8vw, 110px);
+}
+
+.photo {
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+  clip-path: polygon(0 0, 84% 0, 100% 50%, 84% 100%, 0 100%);
+}
+
+.photo img {
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+.whoText h2 {
+  margin-bottom: 18px;
+}
+
+.whoText h3 {
+  margin-block: 28px 10px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.whoText p + p {
+  margin-top: 14px;
+}
+
+.whoText .team {
+  margin-top: 26px;
+}
+
+.principles {
+  position: relative;
+  padding-block: clamp(64px, 8vw, 100px);
+  background: var(--navy);
+  color: #dbe7fb;
+  overflow: hidden;
+}
+
+.mark {
+  position: absolute;
+  top: -120px;
+  right: -140px;
+  width: 520px;
+  opacity: 0.22;
+}
+
+.principles ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+}
+
+.principles h2 {
+  margin-bottom: 14px;
+  color: #fff;
+  font-size: clamp(26px, 2.6vw, 32px);
+}
+
+.principles p {
+  font-size: 17px;
+}
+
+.why {
+  padding-block: clamp(64px, 8vw, 110px);
+}
+
+.why > h2 {
+  margin-bottom: 36px;
+}
+
+.why ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.why li {
+  padding-top: 20px;
+  border-top: 2px solid var(--navy);
+}
+
+.why h3 {
+  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.why p {
+  color: var(--text-soft);
+}
+
+@media (max-width: 1000px) {
+  .why ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .who {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 32px;
+  }
+
+  .photo {
+    min-height: 280px;
+    clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%);
+  }
+
+  .principles ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .why ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

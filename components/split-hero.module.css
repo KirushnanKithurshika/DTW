@@ -1,0 +1,40 @@
+.hero {
+  padding-block: 122px 64px;
+  background: linear-gradient(#e9f2ff, var(--ground));
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 52px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.card h1 {
+  margin-block: 14px 18px;
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.text {
+  max-width: 56ch;
+  margin-bottom: 28px;
+  font-size: 18px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding-block: 90px 32px;
+  }
+
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 24px 20px 32px;
+  }
+}

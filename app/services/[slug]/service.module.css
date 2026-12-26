@@ -1,0 +1,179 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.back:hover {
+  color: var(--indigo);
+}
+
+/* A large hexagon with the service icon, and the three small ones of the logo. */
+.picture {
+  position: relative;
+  width: min(100%, 330px);
+  aspect-ratio: 0.866;
+  margin-inline: auto;
+}
+
+.picture span {
+  position: absolute;
+  aspect-ratio: 0.866;
+  background: linear-gradient(var(--sky), var(--blue-deep));
+  clip-path: var(--hexagon);
+}
+
+.picture .icon {
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 84%;
+  background: linear-gradient(var(--blue-mid), var(--blue-deep) 75%);
+  color: #fff;
+  font-size: 104px;
+}
+
+.picture span:nth-child(2) {
+  bottom: 13%;
+  left: -2%;
+  width: 26%;
+}
+
+.picture span:nth-child(3) {
+  bottom: -1%;
+  left: 21%;
+  width: 20%;
+  background: linear-gradient(var(--blue-mid), var(--blue));
+}
+
+.picture span:nth-child(4) {
+  bottom: -1%;
+  left: 3%;
+  width: 12%;
+  background: var(--blue);
+}
+
+.offers {
+  padding-block: 40px clamp(64px, 8vw, 110px);
+}
+
+.offers > h2 {
+  margin-bottom: 36px;
+}
+
+.offers > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 56px;
+}
+
+.offers li {
+  padding-top: 20px;
+  border-top: 2px solid var(--navy);
+}
+
+.offers h3 {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.offers li p {
+  color: var(--text-soft);
+  font-size: 17px;
+}
+
+.dtEnergy {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr) auto;
+  gap: 36px;
+  align-items: center;
+  margin-top: 56px;
+  padding: 28px 36px;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.dtEnergy img {
+  width: 176px;
+  height: auto;
+}
+
+.others {
+  padding-block: clamp(56px, 6vw, 80px);
+  background: var(--navy);
+}
+
+.others h2 {
+  margin-bottom: 28px;
+  color: #fff;
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+
+.others ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.others a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1f6fb8, var(--blue));
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: transform 0.25s;
+}
+
+.others a:hover {
+  transform: translateY(-3px);
+}
+
+.others a:focus-visible {
+  outline-color: #fff;
+}
+
+.others svg {
+  flex: none;
+}
+
+@media (max-width: 900px) {
+  .picture {
+    width: 210px;
+  }
+
+  .picture .icon {
+    font-size: 66px;
+  }
+
+  .dtEnergy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    justify-items: start;
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .offers > ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .others a {
+    width: 100%;
+  }
+
+  .others li {
+    width: 100%;
+  }
+}
