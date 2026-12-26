@@ -42,7 +42,7 @@ export const caseStudies: CaseStudy[] = [
       before: { label: "Old website", value: 33.5 },
       after: { label: "New website", value: 1.6 },
       unit: "MB",
-      note: "Data downloaded to open the home page at phone size, with the 3D house. Measured on 24 and 25 December 2026, before the new website went live.",
+      note: "Data downloaded to open the home page at phone size, with the 3D house. Measured on 24 and 26 December 2026.",
     },
     problem: {
       title: "What was wrong",

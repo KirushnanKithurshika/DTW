@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaArrowUp, FaEnvelope, FaLocationDot, FaPhone } from "react-icons/fa6";
+import { FaArrowUp, FaEnvelope, FaPhone } from "react-icons/fa6";
 import { CurrentYear } from "@/components/current-year";
 import { services } from "@/content/services";
 import { navigation, site } from "@/content/site";
@@ -47,10 +47,6 @@ export function Footer() {
         <div>
           <h3>Contact</h3>
           <ul className={styles.contact}>
-            <li>
-              <FaLocationDot aria-hidden />
-              {site.location}
-            </li>
             <li>
               <FaPhone aria-hidden />
               <a href={site.phone.href}>{site.phone.label}</a>

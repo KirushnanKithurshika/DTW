@@ -48,10 +48,10 @@ export default function ContactPage() {
         </div>
 
         <aside className={styles.details}>
-          {FORMS_OPEN && (
-            <>
-              <h2>Contact details</h2>
-              <ul>
+          <h2>{FORMS_OPEN ? "Contact details" : "Our offices"}</h2>
+          <ul>
+            {FORMS_OPEN && (
+              <>
                 <li>
                   <FaPhone aria-hidden />
                   <a href={site.phone.href}>{site.phone.label}</a>
@@ -60,13 +60,20 @@ export default function ContactPage() {
                   <FaEnvelope aria-hidden />
                   <a href={site.email.href}>{site.email.label}</a>
                 </li>
-                <li>
-                  <FaLocationDot aria-hidden />
-                  {site.location}
-                </li>
-              </ul>
-            </>
-          )}
+              </>
+            )}
+            {site.offices.map(({ name, street, city }) => (
+              <li key={name} className={styles.office}>
+                <FaLocationDot aria-hidden />
+                <div>
+                  {name}
+                  <address>
+                    {street}, {city}
+                  </address>
+                </div>
+              </li>
+            ))}
+          </ul>
           <Link href="/book-a-call" className={`button ${styles.book}`}>
             Book a call
           </Link>

@@ -1,4 +1,4 @@
-/** Company details used in the header, footer, contact blocks and search results. */
+/** Company details used in the header, footer, contact page and search results. */
 export const site = {
   name: "Dream Trillions",
   legalName: "Dream Trillions (Pvt) Ltd",
@@ -7,7 +7,11 @@ export const site = {
     "Dream Trillions designs and develops reliable digital solutions that help businesses modernize operations, automate processes, and build scalable technology platforms for long-term growth.",
   footerText:
     "Dream Trillions develops modern technology solutions including AI systems, cloud platforms, web & mobile applications, and renewable energy technologies that help businesses grow efficiently in the digital era.",
-  location: "Sri Lanka",
+  /** Shown on the Contact page and given to search engines. The head office comes first. */
+  offices: [
+    { name: "Head Office", street: "324, Havelock Road", city: "Colombo" },
+    { name: "Trincomalee Branch", street: "28/4, Green Road", city: "Trincomalee" },
+  ],
   phone: { label: "+94 713339201", href: "tel:+94713339201" },
   email: {
     label: "info@dreamtrillions.com",

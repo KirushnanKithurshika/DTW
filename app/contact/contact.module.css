@@ -58,6 +58,22 @@
   color: var(--sky);
 }
 
+.details .office {
+  align-items: flex-start;
+  padding-block: 8px;
+}
+
+.office svg {
+  margin-top: 5px;
+}
+
+.office address {
+  color: #dbe7fb;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+}
+
 .details .book {
   margin-bottom: 32px;
   background: #fff;

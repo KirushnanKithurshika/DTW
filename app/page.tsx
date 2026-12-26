@@ -23,7 +23,12 @@ const organization = {
   description: site.description,
   email: site.email.label,
   telephone: site.phone.label,
-  address: { "@type": "PostalAddress", addressCountry: "LK" },
+  address: site.offices.map(({ street, city }) => ({
+    "@type": "PostalAddress",
+    streetAddress: street,
+    addressLocality: city,
+    addressCountry: "LK",
+  })),
   subOrganization: {
     "@type": "Organization",
     name: "DT Energy",
